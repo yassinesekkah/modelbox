@@ -1,0 +1,48 @@
+<!-- =========================================================================
+     src/app/components/model-card/model-card.html -> model-card.component.html
+     Template réutilisable d'une carte modèle Angular
+     ========================================================================= -->
+<article class="model-card">
+  <div class="model-card-body">
+    <header class="model-card-header">
+      <div class="model-card-title-group">
+        <span class="text-label-sm model-card-provider">{{model().provider}}</span>
+        <h2 class="text-headline">{{model().name}}</h2>
+      </div>
+      <div class="model-card-badges">
+        <span class="badge badge-neutral">{{model().type}} </span>
+        <span role="status" class="badge badge-available"> {{model().status}} </span>
+      </div>
+    </header>
+
+    <p class="text-body-md">
+      {{model().description}}
+    </p>
+
+    <dl class="model-card-metrics">
+      <div class="model-metric">
+        <dt class="text-label-sm">Contexte</dt>
+        <dd class="text-mono-md">{{model().contextWindows}}</dd>
+      </div>
+      <div class="model-metric">
+        <dt class="text-label-sm">Entrée / {{model().contextWindows}}</dt>
+        <dd class="text-mono-md">${{model().inputPrice}},00</dd>
+      </div>
+      <div class="model-metric">
+        <dt class="text-label-sm">Sortie / {{model().contextWindows}}</dt>
+        <dd class="text-mono-md">${{model().outputPrice}},00</dd>
+      </div>
+    </dl>
+  </div>
+
+  <footer class="model-card-footer">
+    <a href="../../pages/model-detail/model-detail.html" class="text-label-lg model-card-link">
+      <span>Voir la fiche</span>
+      <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+    </a>
+    <button type="button" class="btn btn-secondary btn-sm">
+      <span class="material-symbols-outlined" aria-hidden="true">add</span>
+      <span>Comparer</span>
+    </button>
+  </footer>
+</article>

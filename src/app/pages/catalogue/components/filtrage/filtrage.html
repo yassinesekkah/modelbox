@@ -1,0 +1,26 @@
+ <!-- Barre de recherche et filtre fournisseur -->
+    <section aria-label="Filtres du catalogue" class="filter-bar">
+      <div class="filter-controls">
+        
+        <app-search (searchChange)="onChangeReceive($event)"/>
+
+        <label class="provider-field">
+          <span class="text-label-sm provider-label">Fournisseur</span>
+          <select  class="provider-select"
+                    (change)="onProviderChange($event)">
+            <option value="" selected>Tous les fournisseurs</option>
+           
+              @for (item of filterproviders(); track item.id) {
+
+                <option [value]="item.name" > {{item.name}} </option>
+              }
+            
+          </select>
+        </label>
+      </div>
+
+      <div class="filter-meta">
+        <span class="text-mono-sm results-count">{{resultCount()}} modèles affichés</span>
+        
+      </div>
+    </section>

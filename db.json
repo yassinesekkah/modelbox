@@ -1,0 +1,128 @@
+{
+  "providers": [
+    { "id": "1", "name": "Anthropic" },
+    { "id": "2", "name": "OpenAI" },
+    { "id": "3", "name": "Google" },
+    { "id": "4", "name": "Mistral AI" },
+    { "id": "5", "name": "DeepSeek" }
+  ],
+  "models": [
+    {
+      "id": "1",
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "type": "Multimodal",
+      "contextWindow": 1000000,
+      "inputPrice": 4,
+      "outputPrice": 20,
+      "releasedAt": "2026-12-21",
+      "status": "available",
+      "openWeights": false,
+      "description": "Modèle haut de gamme d'Anthropic, conçu pour le code et les tâches d'agent de longue durée."
+    },
+    {
+      "id": "2",
+      "name": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "type": "Multimodal",
+      "contextWindow": 1000000,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "releasedAt": "2026-12-21",
+      "status": "available",
+      "openWeights": false,
+      "description": "Modèle intermédiaire d'Anthropic, pour le code, les agents et les usages en entreprise bien cadrés."
+    },
+    {
+      "id": "3",
+      "name": "Claude Sonnet 4.5",
+      "provider": "Anthropic",
+      "type": "Multimodal",
+      "contextWindow": 200000,
+      "inputPrice": 3,
+      "outputPrice": 15,
+      "releasedAt": "2025-09-29",
+      "status": "deprecated",
+      "openWeights": false,
+      "description": "Ancienne génération de Sonnet, dépréciée puis retirée de l'API Claude ; Anthropic recommande de passer à Sonnet 5.5."
+    },
+    {
+      "id": "4",
+      "name": "GPT-6.2 Astra",
+      "provider": "OpenAI",
+      "type": "Multimodal",
+      "contextWindow": 1050000,
+      "inputPrice": 8,
+      "outputPrice": 40,
+      "releasedAt": "2026-11-17",
+      "status": "available",
+      "openWeights": false,
+      "description": "Modèle de pointe d'OpenAI, destiné aux projets longs et difficiles."
+    },
+    {
+      "id": "5",
+      "name": "GPT-6.2 Sol",
+      "provider": "OpenAI",
+      "type": "Multimodal",
+      "contextWindow": 1050000,
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "releasedAt": "2026-11-17",
+      "status": "available",
+      "openWeights": false,
+      "description": "Modèle polyvalent d'OpenAI pour le travail quotidien : code, agents, texte et images en entrée."
+    },
+    {
+      "id": "6",
+      "name": "Gemini 3.8 Flash",
+      "provider": "Google",
+      "type": "Multimodal",
+      "contextWindow": 1048576,
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "releasedAt": "2026-09-02",
+      "status": "available",
+      "openWeights": false,
+      "description": "Modèle Flash de Google, rapide, pour l'ingénierie logicielle et les agents ; accepte texte, image, audio et vidéo."
+    },
+    {
+      "id": "7",
+      "name": "Gemini 3.1 Pro Preview",
+      "provider": "Google",
+      "type": "Multimodal",
+      "contextWindow": 1048576,
+      "inputPrice": 2,
+      "outputPrice": 12,
+      "releasedAt": "2026-02-23",
+      "status": "preview",
+      "openWeights": false,
+      "description": "Modèle de raisonnement avancé de Google, encore en préversion publique."
+    },
+    {
+      "id": "8",
+      "name": "Mistral Large 4",
+      "provider": "Mistral AI",
+      "type": "Multimodal",
+      "contextWindow": 1000000,
+      "inputPrice": 0.7,
+      "outputPrice": 2.1,
+      "releasedAt": "2026-10-06",
+      "status": "available",
+      "openWeights": true,
+      "description": "Modèle généraliste multimodal de Mistral AI, à architecture Mixture-of-Experts, dont les poids sont publics."
+    },
+    {
+      "id": "9",
+      "name": "DeepSeek V4 Pro",
+      "provider": "DeepSeek",
+      "type": "Texte",
+      "contextWindow": 1000000,
+      "inputPrice": 1.32,
+      "outputPrice": 3.96,
+      "releasedAt": "2026-04-24",
+      "status": "available",
+      "openWeights": true,
+      "description": "Grand modèle Mixture-of-Experts de DeepSeek, publié en open weights sous licence MIT."
+    }
+  ]
+}

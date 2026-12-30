@@ -1,0 +1,11 @@
+<form role="search" class="search-form" onsubmit="return false;">
+          <span class="material-symbols-outlined search-icon" aria-hidden="true">search</span>
+          <input
+            type="search"
+            class="search-input"
+            aria-label="Rechercher un modèle ou un fournisseur"
+            placeholder="Rechercher par nom ou fournisseur..."
+
+            (input)="onSearchChange($event)"
+          />
+        </form>

@@ -1,0 +1,99 @@
+/* ==========================================================================
+   src/app/components/model-card/model-card.css -> model-card.component.css
+   ========================================================================== */
+
+.model-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  height: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-lowest);
+  transition: border-color var(--transition-state);
+}
+
+.model-card:hover {
+  border-color: var(--color-primary);
+}
+
+.model-card.is-selected {
+  border-color: var(--color-primary);
+}
+
+.model-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.model-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.model-card-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.model-card-provider {
+  color: var(--color-primary);
+}
+
+.model-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+/* Bloc métriques (Contexte / Entrée / Sortie) */
+.model-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background-color: var(--color-surface-low);
+}
+
+.model-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.model-metric dt {
+  color: var(--color-on-surface-variant);
+}
+
+.model-metric dd {
+  color: var(--color-on-surface);
+}
+
+/* Pied de carte */
+.model-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-surface-container);
+}
+
+.model-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+}
+
+.model-card-link:hover {
+  text-decoration: underline;
+}
