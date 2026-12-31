@@ -7,10 +7,11 @@ import { Provider } from '../../models/provider';
 import { Filtrage } from './components/filtrage/filtrage';
 import { ComparisonService } from '../../services/comparison-service';
 import { RouterLink } from '@angular/router';
+import { CatalogueList } from './components/catalogue-list/catalogue-list';
 
 @Component({
   selector: 'app-catalogue',
-  imports: [ModelCard, Filtrage, RouterLink],
+  imports: [ModelCard, Filtrage, RouterLink, CatalogueList],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.css',
 })

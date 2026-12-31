@@ -19,44 +19,14 @@
       </div>
     </section>
 
-<!-- filter bar section -->
-    <app-filtrage [filterproviders]="providers()" 
-         [resultCount]= "models().length"
-         (filterSearchChange)="onReceiveInput($event)"
-         (selectedProvider)="onReceiveProviderSelect($event)"
-         />
+    <!-- filter bar section -->
+    <app-filtrage [filterproviders]="providers()" [resultCount]="filtredModelsWithSearch().length"
+      (filterSearchChange)="onReceiveInput($event)" (selectedProvider)="onReceiveProviderSelect($event)" />
 
-         
+
 
 
     <!-- Liste des modèles (@for (model of filteredModels(); track model.id)) -->
-    <section aria-label="Liste des modèles">
-      <div class="models-grid">
-        <!--- cart components -->
-        @for (item of filtredModelsWithSearch(); track item.id) {
-          <app-model-card [model]="item"></app-model-card>
-        }
-        @empty {
-
-        <p>Aucun modèle ne correspond à votre recherche.</p>
-      }
-      </div>
-
-      <!-- État vide (à placer dans @empty dans Angular) -->
-      <div class="empty-state" hidden>
-        <span class="empty-state-icon">
-          <span class="material-symbols-outlined icon-md" aria-hidden="true">search_off</span>
-        </span>
-        <div class="empty-state-text">
-          <h2 class="text-headline">Aucun modèle trouvé</h2>
-          <p class="text-body-md">
-            Essayez un autre mot-clé ou réinitialisez le filtre fournisseur.
-          </p>
-        </div>
-        <button type="button" class="btn btn-secondary">
-          <span>Réinitialiser les filtres</span>
-        </button>
-      </div>
-    </section>
+    <app-catalogue-list [models]="filtredModelsWithSearch()"/>
   </main>
 </div>

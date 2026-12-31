@@ -1,0 +1,49 @@
+   <section aria-label="Liste des modèles">
+      <div class="models-grid">
+        <!--- cart components -->
+        @for (item of models(); track item.id) {
+        <app-model-card [model]="item"></app-model-card>
+        }
+        @empty {
+
+        <section class="empty-state catalogue-empty">
+
+          <span class="empty-state-icon">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">
+              search_off
+            </span>
+          </span>
+
+          <div class="empty-state-text">
+
+            <h2 class="text-headline">
+              Aucun modèle trouvé
+            </h2>
+
+            <p class="text-body-md">
+              Aucun modèle ne correspond à votre recherche.
+              Essayez de modifier vos critères.
+            </p>
+
+          </div>
+
+        </section>
+        }
+      </div>
+
+      <!-- État vide (à placer dans @empty dans Angular) -->
+      <div class="empty-state" hidden>
+        <span class="empty-state-icon">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">search_off</span>
+        </span>
+        <div class="empty-state-text">
+          <h2 class="text-headline">Aucun modèle trouvé</h2>
+          <p class="text-body-md">
+            Essayez un autre mot-clé ou réinitialisez le filtre fournisseur.
+          </p>
+        </div>
+        <button type="button" class="btn btn-secondary">
+          <span>Réinitialiser les filtres</span>
+        </button>
+      </div>
+    </section>
