@@ -22,27 +22,41 @@
     <dl class="model-card-metrics">
       <div class="model-metric">
         <dt class="text-label-sm">Contexte</dt>
-        <dd class="text-mono-md">{{model().contextWindows}}</dd>
+        <dd class="text-mono-md">{{model().contextWindow}}</dd>
       </div>
       <div class="model-metric">
-        <dt class="text-label-sm">Entrée / {{model().contextWindows}}</dt>
+        <dt class="text-label-sm">Entrée / {{model().contextWindow}}</dt>
         <dd class="text-mono-md">${{model().inputPrice}},00</dd>
       </div>
       <div class="model-metric">
-        <dt class="text-label-sm">Sortie / {{model().contextWindows}}</dt>
+        <dt class="text-label-sm">Sortie / {{model().contextWindow}}</dt>
         <dd class="text-mono-md">${{model().outputPrice}},00</dd>
       </div>
     </dl>
   </div>
 
   <footer class="model-card-footer">
-    <a href="../../pages/model-detail/model-detail.html" class="text-label-lg model-card-link">
+    <a [routerLink]="['models/', model().id]" class="text-label-lg model-card-link">
       <span>Voir la fiche</span>
       <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
     </a>
-    <button type="button" class="btn btn-secondary btn-sm">
+    <button type="button" 
+        class="btn btn-secondary btn-sm" 
+        (click)="toggleComparison()"
+        [disabled]="isDisabled()">
+
+      @if (isSelected()) {
+
+        <span class="material-symbols-outlined" aria-hidden="true">check</span>
+        <span>Retirer</span>
+
+      } @else {
+
       <span class="material-symbols-outlined" aria-hidden="true">add</span>
       <span>Comparer</span>
+
+      }
+
     </button>
   </footer>
 </article>

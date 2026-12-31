@@ -1,0 +1,105 @@
+/* ==========================================================================
+   src/app/pages/comparateur/comparateur.css -> comparateur.component.css
+   Tableau comparatif côte à côte (jusqu'à 3 modèles)
+   ========================================================================== */
+
+.compare-table-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-lowest);
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  min-width: 720px;
+  text-align: left;
+  border-collapse: collapse;
+}
+
+.compare-table thead tr {
+  border-bottom: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-low);
+}
+
+.compare-table tbody tr + tr {
+  border-top: 1px solid var(--color-surface-container);
+}
+
+.compare-criteria-head {
+  width: 192px;
+  padding: 16px 24px;
+  vertical-align: top;
+  color: var(--color-on-surface-variant);
+}
+
+.compare-model-th {
+  padding: 16px 24px;
+  vertical-align: top;
+  border-left: 1px solid var(--color-surface-container);
+}
+
+.compare-model-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.compare-model-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compare-model-provider {
+  color: var(--color-on-surface-variant);
+}
+
+/* Bouton icône "Retirer" (croix) */
+.icon-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-lowest);
+  color: var(--color-on-surface-variant);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-state), color var(--transition-state);
+}
+
+.icon-remove-btn:hover {
+  background-color: var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.compare-row-label {
+  padding: 16px 24px;
+  background-color: var(--color-surface-low);
+  color: var(--color-on-surface-variant);
+}
+
+.compare-cell {
+  padding: 16px 24px;
+  border-left: 1px solid var(--color-surface-container);
+  color: var(--color-on-surface);
+}
+
+.compare-cell-muted {
+  color: var(--color-on-surface-variant);
+}
+
+.compare-detail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-primary);
+}
+
+.compare-detail-link:hover {
+  text-decoration: underline;
+}

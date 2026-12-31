@@ -1,0 +1,161 @@
+/* ==========================================================================
+   src/app/pages/model-detail/model-detail.css -> model-detail.component.css
+   Fiche détaillée d'un modèle LLM (/models/:id)
+   ========================================================================== */
+
+.detail-main {
+  gap: 24px;
+}
+
+/* Barre contextuelle de retour + route */
+.detail-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.back-btn {
+  padding: 6px 12px;
+}
+
+.route-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-lowest);
+  color: var(--color-on-surface-variant);
+}
+
+/* Carte fiche modèle */
+.detail-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline-variant);
+  background-color: var(--color-surface-lowest);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.detail-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.detail-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 65ch;
+}
+
+.detail-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.detail-provider {
+  color: var(--color-on-surface-variant);
+}
+
+.detail-separator {
+  color: var(--color-outline-variant);
+}
+
+.detail-header-action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.detail-action-btn {
+  padding: 10px 16px;
+}
+
+/* Bandeau des 3 métriques principales */
+.detail-metrics {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  padding: 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-surface-container);
+  background-color: var(--color-surface-low);
+}
+
+.detail-metric-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.detail-metric-label {
+  color: var(--color-on-surface-variant);
+}
+
+.detail-metric-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-metric-sub {
+  color: var(--color-on-surface-variant);
+}
+
+/* Liste de propriétés techniques (style Notion) */
+.detail-specs-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-specs-list {
+  border-top: 1px solid var(--color-surface-container);
+  border-bottom: 1px solid var(--color-surface-container);
+}
+
+.detail-spec-row {
+  padding: 14px 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-items: center;
+}
+
+.detail-spec-row + .detail-spec-row {
+  border-top: 1px solid var(--color-surface-container);
+}
+
+.detail-spec-key {
+  color: var(--color-on-surface-variant);
+}
+
+.detail-spec-val {
+  color: var(--color-on-surface);
+}
+
+@media (min-width: 640px) {
+  .detail-metrics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .detail-spec-row {
+    grid-template-columns: 1fr 2fr;
+  }
+}
+
+@media (min-width: 768px) {
+  .detail-card {
+    padding: 32px;
+  }
+
+  .detail-header {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}

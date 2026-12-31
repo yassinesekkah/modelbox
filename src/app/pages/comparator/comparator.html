@@ -1,0 +1,57 @@
+<main class="page-main">
+
+  <!-- En-tête de page -->
+  <section class="page-header">
+    <div class="page-header-copy">
+      <h1 class="text-display">Comparateur de modèles</h1>
+      <p class="text-body-lg">
+        Comparez jusqu'à 3 modèles côte à côte : fournisseur,
+        taille du contexte, tarifs d'API et statut de disponibilité.
+      </p>
+    </div>
+
+    <div class="page-header-actions">
+      <a routerLink="/" class="btn btn-secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_back
+        </span>
+        <span>Retour au catalogue</span>
+      </a>
+
+      <button type="button" class="btn btn-muted"
+        (click)="onClearBtnClick()"  
+      >
+        <span>Tout retirer</span>
+      </button>
+    </div>
+  </section>
+
+  @if(models().length > 0){
+
+    <app-comparison-table [selectedModels] = "models()" (removeBtn)="onReceiveClickRemoveBtn($event)" />
+  }
+  @else{
+
+  <!-- État vide -->
+  <section class="empty-state" >
+    <span class="empty-state-icon">
+      <span class="material-symbols-outlined icon-md" aria-hidden="true">
+        compare_arrows
+      </span>
+    </span>
+
+    <div class="empty-state-text">
+      <h2 class="text-headline">Aucun modèle sélectionné</h2>
+      <p class="text-body-md">
+        Sélectionnez entre 2 et 3 modèles depuis le catalogue
+        pour les comparer côte à côte.
+      </p>
+    </div>
+
+    <a routerLink="/" class="btn btn-primary">
+      <span>Parcourir le catalogue</span>
+    </a>
+  </section>
+}
+
+</main>

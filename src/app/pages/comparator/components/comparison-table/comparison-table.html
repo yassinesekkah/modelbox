@@ -1,0 +1,128 @@
+<section aria-label="Tableau comparatif des modèles" class="compare-table-card">
+
+    <table class="compare-table">
+
+        <thead>
+            <tr>
+                <th scope="col" class="compare-criteria-head">
+                    <span class="text-label-sm">Critère</span>
+                </th>
+
+                <!-- Modèles -->
+
+                @for (item of selectedModels(); track item.id) {
+                <th scope="col" class="compare-model-th">
+                    <div class="compare-model-head">
+                        <div class="compare-model-info">
+                            <span class="text-label-sm compare-model-provider">{{item.provider}} </span>
+                            <span class="text-headline">{{item.name}}</span>
+                        </div>
+
+                        <button type="button" aria-label="Retirer Claude Opus 5.6 du comparateur"
+                            class="icon-remove-btn"
+                            (click)="onRemoveBtn(item.id)">
+                            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+                        </button>
+                    </div>
+                </th>
+                }
+
+
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <!-- Fournisseur -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Fournisseur</th>
+                @for (item of selectedModels(); track item.id) {
+                <td class="text-body-md compare-cell">{{item.provider}}</td>
+                }
+
+            </tr>
+
+            <!-- Type -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Type</th>
+
+                @for (item of selectedModels(); track item.id) {
+                <td class="compare-cell">
+                    <span class="badge badge-neutral">{{item.type}}</span>
+                </td>
+                }
+
+            </tr>
+
+            <!-- Contexte -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Contexte</th>
+                @for (item of selectedModels(); track item.id) {
+                <td class="text-mono-md compare-cell">{{item.contextWindow | compactNumber}} tokens</td>
+                }
+            </tr>
+
+            <!-- Prix entrée -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Prix entrée / 1M</th>
+                @for (item of selectedModels(); track item.id) {
+                <td class="text-mono-md compare-cell">{{item.inputPrice | currency: 'USD'}}</td>
+                }
+
+            </tr>
+
+            <!-- Prix sortie -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Prix sortie / 1M</th>
+                @for (item of selectedModels(); track item.id) {
+                <td class="text-mono-md compare-cell"> {{item.outputPrice | currency: 'USD'}} </td>
+                }
+            </tr>
+
+            <!-- Statut -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Statut</th>
+                @for (item of selectedModels(); track item.id) {
+                <td class="compare-cell">
+                    <span role="status" class="badge badge-available">{{item.status}}</span>
+                </td>
+                }
+            </tr>
+
+            <!-- Open weights -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Open weights</th>
+                @for (item of selectedModels(); track item.id) {
+                <td class="text-body-md compare-cell compare-cell-muted">{{item.openWeights}}</td>
+                }
+            </tr>
+
+            <!-- Date de sortie -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Date de sortie</th>
+                @for(item of selectedModels(); track item.id){
+                <td class="text-mono-sm compare-cell compare-cell-muted">{{item.releasedAt | date: 'shortDate'}}</td>
+                }
+            </tr>
+
+            <!-- Détails -->
+            <tr>
+                <th scope="row" class="text-label-lg compare-row-label">Détails</th>
+
+                @for (item of selectedModels(); track item.id) {
+
+                    <td class="compare-cell">
+                        <a [routerLink]="['/models/', item.id]" class="text-label-lg compare-detail-link">
+                            <span>Voir la fiche</span>
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                        </a>
+                    </td>
+                }
+
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</section>

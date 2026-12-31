@@ -4,7 +4,7 @@
      ========================================================================= -->
 <header class="navbar">
   <div class="navbar-inner">
-    <a href="../../pages/catalogue/catalogue.html" class="navbar-brand">
+    <a routerLink="/" class="navbar-brand">
       <span class="navbar-logo">
         <span class="material-symbols-outlined" aria-hidden="true">deployed_code</span>
       </span>
@@ -12,12 +12,12 @@
     </a>
 
     <nav aria-label="Navigation principale" class="navbar-nav">
-      <a href="../../pages/catalogue/catalogue.html" class="navbar-link is-active">
+      <a routerLink="/" class="navbar-link is-active">
         <span>Catalogue</span>
       </a>
-      <a href="../../pages/comparateur/comparateur.html" class="navbar-link">
+      <a routerLink="comparator" class="navbar-link">
         <span>Comparateur</span>
-        <span role="status" class="navbar-badge">2/3</span>
+        <span role="status" class="navbar-badge">{{selectedModelCount()}}/3</span>
       </a>
     </nav>
   </div>

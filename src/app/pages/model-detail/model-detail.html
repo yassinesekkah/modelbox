@@ -1,0 +1,170 @@
+@if (model(); as item) {
+
+  <main class="page-main detail-main">
+
+    <!-- Barre de retour -->
+    <div class="detail-topbar">
+      <a routerLink="/" class="btn btn-secondary back-btn">
+        <span class="material-symbols-outlined" aria-hidden="true">
+          arrow_back
+        </span>
+        <span>Retour</span>
+      </a>
+
+      <span class="text-mono-sm route-pill">/models/{{ item.id }}</span>
+    </div>
+
+    <!-- Fiche principale -->
+    <article class="detail-card">
+
+      <!-- En-tête et bouton d'action -->
+      <header class="detail-header">
+        <div class="detail-header-info">
+
+          <div class="detail-meta-row">
+            <span class="text-label-lg detail-provider">
+              {{ item.provider }}
+            </span>
+
+            <span class="detail-separator" aria-hidden="true">·</span>
+
+            <span class="badge badge-neutral">
+              {{ item.type }}
+            </span>
+
+            <span role="status" class="badge badge-available">
+              {{ item.status }}
+            </span>
+          </div>
+
+          <h1 class="text-display">{{ item.name }}</h1>
+
+          <p class="text-body-lg">
+            {{ item.description }}
+          </p>
+
+        </div>
+
+        <div class="detail-header-action">
+          <button type="button" aria-pressed="true"
+                  class="btn btn-selected detail-action-btn">
+
+            <span class="material-symbols-outlined" aria-hidden="true">
+              check
+            </span>
+
+            <span>Retirer du comparateur</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Métriques principales -->
+      <section aria-label="Métriques principales">
+        <dl class="detail-metrics">
+
+          <!-- Fenêtre de contexte -->
+          <div class="detail-metric-item">
+            <dt class="text-label-sm detail-metric-label">
+              Fenêtre de contexte
+            </dt>
+
+            <dd class="text-headline detail-metric-value">
+              {{ item.contextWindow | compactNumber }} tokens
+            </dd>
+
+            <dd class="text-mono-sm detail-metric-sub">
+              {{ item.contextWindow | number }} tokens
+            </dd>
+          </div>
+
+          <!-- Prix en entrée -->
+          <div class="detail-metric-item">
+            <dt class="text-label-sm detail-metric-label">
+              Prix en entrée
+            </dt>
+
+            <dd class="text-headline detail-metric-value">
+              {{ item.inputPrice | currency:'USD' }}
+            </dd>
+
+            <dd class="text-mono-sm detail-metric-sub">
+              par 1 M tokens
+            </dd>
+          </div>
+
+          <!-- Prix en sortie -->
+          <div class="detail-metric-item">
+            <dt class="text-label-sm detail-metric-label">
+              Prix en sortie
+            </dt>
+
+            <dd class="text-headline detail-metric-value">
+              {{ item.outputPrice | currency:'USD' }}
+            </dd>
+
+            <dd class="text-mono-sm detail-metric-sub">
+              par 1 M tokens
+            </dd>
+          </div>
+
+        </dl>
+      </section>
+
+      <!-- Informations techniques -->
+      <section aria-label="Fiche technique" class="detail-specs-section">
+
+        <h2 class="text-title">Informations techniques</h2>
+
+        <dl class="detail-specs-list">
+
+          <div class="detail-spec-row">
+            <dt class="text-label-lg detail-spec-key">Fournisseur</dt>
+
+            <dd class="text-body-md detail-spec-val">
+              {{ item.provider }}
+            </dd>
+          </div>
+
+          <div class="detail-spec-row">
+            <dt class="text-label-lg detail-spec-key">Date de sortie</dt>
+
+            <dd class="text-mono-md detail-spec-val">
+              {{ item.releasedAt | date:'dd/MM/yyyy' }}
+            </dd>
+          </div>
+
+          <div class="detail-spec-row">
+            <dt class="text-label-lg detail-spec-key">Type</dt>
+
+            <dd class="text-body-md detail-spec-val">
+              {{ item.type }}
+            </dd>
+          </div>
+
+          <div class="detail-spec-row">
+            <dt class="text-label-lg detail-spec-key">Statut API</dt>
+
+            <dd>
+              <span class="badge badge-available">
+                {{ item.status }}
+              </span>
+            </dd>
+          </div>
+
+          <div class="detail-spec-row">
+            <dt class="text-label-lg detail-spec-key">Open weights</dt>
+
+            <dd class="text-body-md detail-spec-val">
+              {{ item.openWeights ? 'Oui' : 'Non' }}
+            </dd>
+          </div>
+
+        </dl>
+
+      </section>
+
+    </article>
+
+  </main>
+
+}

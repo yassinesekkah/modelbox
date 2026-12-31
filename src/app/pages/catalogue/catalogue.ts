@@ -5,10 +5,12 @@ import { Model } from '../../models/model';
 import { ProviderService } from '../../services/provider-service';
 import { Provider } from '../../models/provider';
 import { Filtrage } from './components/filtrage/filtrage';
+import { ComparisonService } from '../../services/comparison-service';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-catalogue',
-  imports: [ModelCard, Filtrage],
+  imports: [ModelCard, Filtrage, RouterLink],
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.css',
 })
@@ -16,6 +18,7 @@ export class Catalogue {
 
   private modelService = inject(ModelService);
   private providerService = inject(ProviderService);
+  private comparisonService = inject(ComparisonService);
 
   //list pour stocker data
   readonly models = signal<Model[]>([]);
@@ -91,8 +94,7 @@ export class Catalogue {
     console.log(select.value);
   }
 
-  
-
+  selectedCount = this.comparisonService.selectedCount;
   
 
 }

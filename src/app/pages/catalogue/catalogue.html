@@ -12,9 +12,9 @@
       </div>
 
       <div class="page-header-actions">
-        <a href="../comparateur/comparateur.html" class="btn btn-primary">
+        <a routerLink="/comparator" class="btn btn-primary">
           <span class="material-symbols-outlined" aria-hidden="true">compare_arrows</span>
-          <span>Comparer (2)</span>
+          <span>Comparer ({{selectedCount()}})</span>
         </a>
       </div>
     </section>
@@ -36,6 +36,10 @@
         @for (item of filtredModelsWithSearch(); track item.id) {
           <app-model-card [model]="item"></app-model-card>
         }
+        @empty {
+
+        <p>Aucun modèle ne correspond à votre recherche.</p>
+      }
       </div>
 
       <!-- État vide (à placer dans @empty dans Angular) -->

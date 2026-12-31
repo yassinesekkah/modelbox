@@ -4,10 +4,10 @@ export interface Model{
     name: string;
     provider: string;
     type: string;
-    contextWindows: number;
+    contextWindow: number;
     inputPrice: number;
     outputPrice: number;
-    releaseAt: string;
+    releasedAt: string;
     status: string;
     openWeights: boolean;
     description: string;
